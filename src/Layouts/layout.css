@@ -1,0 +1,81 @@
+/* ================= RESET ================= */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  overflow: hidden;
+  font-family: Arial, sans-serif;
+}
+
+/* ================= HEADER ================= */
+.header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 60px;
+  background: #111;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  padding-left: 20px;
+  z-index: 1000;
+}
+
+/* ================= LAYOUT WRAPPER ================= */
+.layout-wrapper {
+  height: 100%;
+}
+
+/* ================= LAYOUT BODY ================= */
+.layout-body {
+  margin-top: 60px; /* header height */
+  display: flex;
+  height: calc(100vh - 60px);
+  overflow: hidden;
+}
+
+/* ================= SIDENAV ================= */
+.sidenav {
+  position: fixed;
+  top: 60px;
+  left: -220px;
+  width: 220px;
+  height: calc(100vh - 60px);
+  background: #222;
+  color: #fff;
+  transition: left 0.3s ease;
+  z-index: 900;
+}
+
+.sidenav.open {
+  left: 0;
+}
+
+/* ================= CONTENT AREA ================= */
+.content-area {
+  width: 100%;
+  margin-left: 70px;
+  height: calc(100vh - 60px);
+  overflow-y: auto; /* ✅ ONLY CONTENT SCROLLS */
+  overflow-x: hidden;
+  transition: margin-left 0.3s ease;
+  background: #e5e4e4;
+}
+
+/* WHEN SIDENAV OPEN */
+.content-area.shift {
+  margin-left: 220px;
+}
+
+/* ================= MAIN PAGE ================= */
+.main-page {
+  min-height: 100%;
+  background: transparent;
+}

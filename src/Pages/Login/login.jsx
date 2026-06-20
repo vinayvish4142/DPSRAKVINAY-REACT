@@ -1,13 +1,24 @@
-// src/components/Login.jsx
 import React, { useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import "../Login/login.css";
+import { useAuth } from "../../context/AuthContext";
 
 const Login = () => {
+  const { login } = useAuth();
+  const navigate = useNavigate();
+
   const [formData, setFormData] = useState({
-    email: "",
-    password: "",
+    UserName: "",
+    Password: "",
+    MemDetails: "",
   });
+
+  const clearForm = () => {
+    setFormData({
+      UserName: "",
+      Password: "",
+    });
+  };
 
   const handleChange = (e) => {
     setFormData({
@@ -18,8 +29,34 @@ const Login = () => {
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    alert("User Logged In:", formData);
-    // You can call API here
+
+    if (!formData.UserName.trim()) {
+      alert("Please enter email!");
+      return;
+    }
+
+    if (!formData.Password.trim()) {
+      alert("Please enter password!");
+      return;
+    }
+
+    login(formData)
+      .then((response) => {
+        console.log("User logged in:", response);
+
+        if (response?.token) {
+          navigate("/dashboard"); // ✔ navigate after successful login
+        } else {
+          alert("Login failed: Invalid credentials");
+        }
+
+        clearForm();
+      })
+      .catch((error) => {
+        alert(
+          `Login failed: ${error.response?.data?.message || error.message}`
+        );
+      });
   };
 
   return (
@@ -28,19 +65,19 @@ const Login = () => {
         <h2>Login</h2>
 
         <input
-          type="email"
-          name="email"
-          placeholder="Email Address"
-          value={formData.email}
+          type="text"
+          name="UserName"
+          placeholder="Username"
+          value={formData.UserName}
           onChange={handleChange}
           required
         />
 
         <input
           type="password"
-          name="password"
+          name="Password"
           placeholder="Password"
-          value={formData.password}
+          value={formData.Password}
           onChange={handleChange}
           required
         />

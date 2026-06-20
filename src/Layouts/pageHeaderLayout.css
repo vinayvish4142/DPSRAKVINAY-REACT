@@ -1,0 +1,33 @@
+body {
+  margin: 0;
+  padding: 0;
+  font-family: Arial, sans-serif;
+}
+
+/* Breadcrumb */
+.breadcrumb-header {
+  text-align: right;
+  padding: 0px;
+  font-size: 14px;
+  color: #666;
+  align-items: center;
+  display: flex;
+  justify-content: end;
+  margin: 5px 0px 0px 5px;
+}
+
+.breadcrumb-header i {
+  margin-right: 6px;
+  color: #0984e3;
+}
+
+/* Title Box */
+.title-box {
+  background: #ffffff;
+  border: 1px solid #ddd;
+  padding: 7px 20px;
+  margin: 0px 0px 20px;
+  font-size: 20px;
+  color: #333;
+  border-radius: 4px;
+}

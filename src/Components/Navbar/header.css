@@ -1,0 +1,277 @@
+.header {
+  justify-content: space-between;
+}
+
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.logo {
+  font-size: 22px;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+}
+
+.logo-extra {
+  max-width: 0;
+  opacity: 0;
+  overflow: hidden;
+  transition: 0.3s;
+  margin-left: 10px;
+}
+
+.logo-extra.open {
+  max-width: 100px;
+  opacity: 1;
+}
+
+.menu-btn {
+  width: 30px;
+  height: 30px;
+  background: #222;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.menu-btn i {
+  color: white;
+  font-size: 22px;
+}
+
+.menu-btn.open {
+  margin-left: 100px;
+}
+
+/* RIGHT */
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  position: relative; /* 🔥 IMPORTANT */
+}
+
+.user-profile {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  height: 60px;
+  border-radius: 2px;
+}
+
+.user-profile img {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  margin-left: 20px;
+}
+
+.dropdown-menu {
+  position: absolute;
+  top: 60px;
+  right: 0;
+  background: #fff;
+  width: 260px;
+  color: #333;
+  border-radius: 4px;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
+  z-index: 3000;
+}
+
+.dropdown-user {
+  background: black;
+  padding: 10px;
+  margin-top: -8px;
+  border-radius: 3px;
+  color: white;
+}
+
+.userContent {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.dropdown-item {
+  padding: 10px 15px;
+  cursor: pointer;
+}
+
+.dropdown-item:hover {
+  background: #f0f0f0;
+}
+
+.last-login {
+  font-size: 14px;
+  color: #666;
+  font-weight: 900;
+}
+
+/* ICON BAR */
+.icon-bar {
+  display: flex;
+  gap: 40px;
+  /* margin-right: 30px; */
+}
+.icon-bar i:hover {
+  opacity: 0.8;
+}
+
+.icon-item {
+  position: relative;
+  font-size: 20px;
+  cursor: pointer;
+}
+
+.badge {
+  position: absolute;
+  top: -10px;
+  right: -15px;
+  padding: 2px 8px;
+  font-size: 12px;
+  color: white;
+  border-radius: 10px;
+}
+
+.green {
+  background: #28a745;
+}
+.orange {
+  background: #f0ad4e;
+}
+.red {
+  background: #d9534f;
+}
+
+.dropdown-menu {
+  display: block !important;
+}
+
+.user-profile:hover {
+  transition: background-color 0.2s ease;
+  background-color: rgba(255, 255, 255, 0.15);
+}
+
+i.fa.fa-caret-down.dropdown-icon {
+  margin-right: 40px;
+}
+
+i.fa-solid.fa-lock {
+  margin-right: 10px;
+}
+i.fa-solid.fa-right-from-bracket {
+  margin-right: 10px;
+}
+
+.dropdown-item.last-login {
+  border-top: 1px solid black;
+  margin-top: 10px;
+}
+
+.mail-modal {
+  position: absolute;
+  top: 62px;
+  right: 320px;
+  width: 350px;
+  background: #eef2f5;
+  border-radius: 6px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+  z-index: 1000;
+}
+
+.Circular-modal {
+  position: absolute;
+  top: 62px;
+  right: 260px;
+  width: 350px;
+  background: #eef2f5;
+  border-radius: 6px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+  z-index: 1000;
+}
+
+.Msg-modal {
+  position: absolute;
+  top: 62px;
+  right: 195px;
+  width: 350px;
+  background: #eef2f5;
+  border-radius: 6px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+  z-index: 1000;
+}
+
+.mail-header {
+  padding: 12px;
+  background: black;
+  font-weight: bold;
+  opacity: 0.8;
+}
+
+.mail-body {
+  /* min-height: 300px;     1 record par fixed minimum */
+  height: auto; /* content ke hisab se grow */
+  max-height: none; /* koi upper limit nahi */
+  overflow-y: visible; /* scroll tabhi jab zarurat ho */
+
+  color: black;
+  background-color: white;
+  padding: 5px;
+  border: 1px solid black;
+}
+
+.mail-item {
+  position: relative;
+  display: flex;
+  gap: 10px;
+  padding: 0px 0px 5px 10px; /* bottom space for date */
+  border: 1px solid #eee;
+}
+
+.mail-item:hover {
+  background: #f9f9f9;
+}
+
+.mail-icon {
+  margin-right: 10px;
+  color: #555;
+}
+
+.mail-title {
+  font-weight: 600;
+}
+
+.mail-text {
+  font-size: 13px;
+  color: #666;
+}
+
+.mail-date {
+  position: absolute;
+  right: 10px;
+  bottom: 5px;
+
+  font-size: 12px;
+  color: #888;
+  white-space: nowrap;
+}
+
+.mail-content {
+  flex: 1;
+}
+
+.mail-footer {
+  padding: 10px;
+  text-align: center;
+  background: black;
+  cursor: pointer;
+  font-weight: 600;
+  opacity: 0.8;
+  border-radius: 1px;
+}

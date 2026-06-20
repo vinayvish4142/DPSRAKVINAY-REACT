@@ -1,16 +1,14 @@
-// src/Api/api.js
 import axios from "axios";
 
-// Create an axios instance
 const api = axios.create({
-  baseURL: "https://localhost:7108/api", // Replace with your backend URL
-  timeout: 10000,
+  baseURL: "https://localhost:7108/api",
+  timeout: 100000,
   headers: {
     "Content-Type": "application/json",
   },
+  withCredentials: true, 
 });
 
-// Request interceptor to add token if needed
 api.interceptors.request.use(
   (config) => {
     const token = localStorage.getItem("token");
@@ -22,7 +20,6 @@ api.interceptors.request.use(
   (error) => Promise.reject(error)
 );
 
-// Response interceptor
 api.interceptors.response.use(
   (response) => response,
   (error) => {

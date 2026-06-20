@@ -1,0 +1,21 @@
+.btnSubl1 {
+  margin-right: 15px;
+  width: 25px;
+  border-radius: 50%;
+  background-color: lightgreen;
+  border: none;
+  color: white;
+}
+
+button.btnSaveL1 {
+  border: none;
+}
+
+/* .modal-content {
+    margin-top: -300px !important;
+    border-radius: 0 !important;
+} */
+.modal-header {
+  border-radius: 0 !important;
+  height: 50px !important;
+}

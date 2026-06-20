@@ -1,0 +1,217 @@
+/* ------------ SIDEBAR CONTAINER ------------ */
+.dps-sidenav {
+  position: fixed;
+  top: 0px;
+  left: 0;
+  height: 100vh;
+  background: #1c1c1c;
+  color: #fff;
+  overflow: hidden;
+  transition: width 0.3s ease;
+  z-index: 999;
+}
+
+.dps-sidenav.open {
+  width: 220px;
+  flex: 1 1 auto;
+  overflow-y: auto;
+  max-height: 100vh;
+}
+
+.dps-sidenav.open::-webkit-scrollbar {
+  display: none;
+}
+
+.dps-sidenav.open {
+  scrollbar-width: none;
+}
+
+.dps-sidenav.closed {
+  width: 70px;
+  margin-top: 55px;
+  flex: 1 1 auto;
+  overflow-y: auto;
+  max-height: 100vh;
+}
+
+.dps-sidenav.closed::-webkit-scrollbar {
+  display: none;
+}
+
+/* Firefox */
+.dps-sidenav.closed {
+  scrollbar-width: none;
+}
+
+/* ------------ MENU LIST ------------ */
+.sidenav-menu {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  margin-top: 5px;
+}
+
+.sidenav-menu li {
+  padding: 0; /* Remove padding from li */
+  border-left: 0px solid transparent;
+  transition: 0.25s ease;
+}
+
+.sidenav-menu li a {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  color: white;
+  text-decoration: none;
+  width: 100%;
+  padding: 15px 20px; /* Move padding to Link */
+  box-sizing: border-box;
+  cursor: pointer;
+  white-space: nowrap; /* Make link clickable */
+}
+
+/* ------------ ICONS ------------ */
+.sidenav-menu li i {
+  width: 25px;
+  font-size: 18px;
+  text-align: center;
+}
+
+/* ------------ HIDE TEXT WHEN CLOSED ------------ */
+.dps-sidenav.closed li span {
+  display: none;
+}
+
+.dps-sidenav.closed .search-box input {
+  display: none;
+}
+
+/* ------------ HOVER EFFECT ------------ */
+.sidenav-menu li:hover {
+  background: #2e2e2e;
+  border-left: 0px solid #1f7ac3;
+}
+
+/* Make link hover behave same */
+.sidenav-menu li a:hover {
+  color: white;
+}
+
+/* ------------ OPTIONAL: ACTIVE LINK ------------ */
+.sidenav-menu li a.active-link {
+  background: #2e2e2e;
+  border-left: 3px solid #1f7ac3;
+  padding-left: 16px;
+}
+
+/* ------------ NAV BOX ------------ */
+.NavBox {
+  padding: 10px 20px;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  cursor: pointer;
+  border-left: 3px solid transparent;
+  /* transition: 0.25s ease; */
+  background-color: black;
+}
+
+.NavBox:hover {
+  background: #2e2e2e;
+  border-left: 3px solid #1f7ac3;
+}
+
+/* ------------ SEARCH BOX ------------ */
+.search-box {
+  display: flex;
+  align-items: center;
+  padding: 10px 15px;
+  background-color: #27292b;
+  margin-top: 65px;
+}
+
+.search-box input {
+  flex: 1;
+  padding: 5px 10px;
+  border: none;
+  border-radius: 4px;
+  outline: none;
+  font-size: 14px;
+  width: 40px;
+}
+
+.search-box i {
+  color: #ecf0f1;
+  user-select: none;
+  padding: 1px 4px;
+}
+
+.search-box button {
+  padding: 4px 3px;
+  margin-left: 3px;
+  border-radius: 5px;
+  background-color: #1c1c1c;
+}
+
+/*Modal css*/
+/* Fade background */
+.custom-modal-backdrop {
+  background: rgba(0, 0, 0, 0.6);
+}
+
+/* Start modal at the top */
+.modal-dialog {
+  margin: 10px auto;
+}
+
+/* Slide-from-top animation */
+.slide-down {
+  animation: slideDown 0.4s ease-out forwards;
+}
+
+@keyframes slideDown {
+  from {
+    transform: translateY(-50px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.custom-blue-btn {
+  background-color: #00c4f4; /* same bright cyan */
+  color: white;
+  border: none;
+  width: 245px; /* adjust as needed */
+  padding: 20px;
+  font-size: 14px;
+  font-weight: 400;
+  text-align: left;
+  cursor: pointer;
+  position: relative;
+}
+
+/* top white line */
+.custom-blue-btn::before {
+  content: "";
+  position: absolute;
+  top: 16px;
+  left: 15px;
+  width: 90%;
+  height: 2px;
+  background: white;
+}
+
+.modal-button {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr); /* 3 columns */
+}
+
+.btnModal {
+  display: flex;
+  justify-content: space-around;
+  gap: 20px;
+  margin-bottom: 20px;
+}
